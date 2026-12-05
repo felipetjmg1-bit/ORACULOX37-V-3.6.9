@@ -7,7 +7,7 @@
 
 ## 📋 Resumo Executivo
 
-Foram identificados e corrigidos **3 tipos principais de bugs** que afetavam a qualidade visual e funcional do sistema ORACULOX37:
+Foram identificados e tratados no código desta branch **3 grupos de problemas** que afetavam a qualidade visual e funcional do sistema ORACULOX37:
 
 1. **Imagens Ponitas** - Artefatos visuais em elementos com gradientes
 2. **Canário Amarelo** - Renderização inadequada de badges de soberania
@@ -122,23 +122,17 @@ Foram identificados e corrigidos **3 tipos principais de bugs** que afetavam a q
 
 ---
 
-## 🧪 Testes Realizados
+## 🧪 Validação
 
-- ✅ **Visual Rendering**: Sem artefatos ou pixelização
-- ✅ **Badge Visibility**: Bom contraste e legibilidade
-- ✅ **Responsividade**: Móvel e desktop testados
-- ✅ **Error Handling**: Exceções tratadas sem crash
-- ✅ **Data Processing**: Dados vazios tratados
-- ✅ **Color Accuracy**: Cores nacionais bem representadas
-- ✅ **Performance**: CSS otimizado
+- As mudanças visuais descritas são alterações de CSS; não há evidência anexada de teste visual automatizado ou captura comparativa.
+- O fluxo de exceção foi revisado para preservar o status específico do Speckle sem relançar a exceção tratada.
+- Os testes automatizados e a implantação devem ser executados antes de aprovar o merge.
 
 ---
 
-## 🚀 Status Final
+## 🚀 Status
 
-✅ **PRONTO PARA MERGE**
-
-Todos os bugs foram corrigidos e testados com sucesso!
+**Correções propostas; validação pendente.** Este documento não declara prontidão para produção nem aprovação de testes. A integração depende de credenciais e de um ambiente Speckle válido.
 
 ---
 
