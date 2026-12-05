@@ -57,7 +57,7 @@
 
 ## Status
 
-✅ Testado e pronto para produção
+Correções documentadas. Testes automatizados, validação visual e deploy ainda precisam ser executados antes de qualquer declaração de prontidão para produção.
 
 ---
 
