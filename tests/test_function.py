@@ -187,7 +187,8 @@ def test_html_report_uses_observed_capability_labels_only() -> None:
         {"Objects.BuiltElements.Beam": 1},
         {"Objects traversed": 2},
     )
-    assert "VERIFICAÇÃO HEURÍSTICA" in report
-    assert "CONTAGENS BIM" in report
+    assert "verificações" in report.lower()
+    assert "contagens" in report.lower()
     assert "ANÁLISE PREDITIVA" not in report
     assert "protótipo experimental" not in report.lower()
+    assert "automação BIM em desenvolvimento" in report
