@@ -124,7 +124,7 @@ def generate_html_report(
     <tbody>{type_rows}</tbody></table>
     <h2>Comentário externo opcional</h2>
     <pre>{escape(analysis_result, quote=True)}</pre>
-    <footer>Impulso Digital — protótipo experimental. Revise os dados e as regras
+    <footer>Impulso Digital — automação BIM em desenvolvimento. Revise os dados e as regras
     antes de qualquer uso operacional.</footer>
   </main>
 </body>
