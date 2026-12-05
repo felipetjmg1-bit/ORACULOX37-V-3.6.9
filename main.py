@@ -3,6 +3,8 @@
 Integrando IA (Aurora) para análise inteligente de dados BIM no Speckle.
 """
 
+from html import escape
+
 from openai import OpenAI
 from pydantic import Field, SecretStr
 from speckle_automate import (
@@ -48,8 +50,12 @@ def generate_html_report(
         String contendo o HTML do relatório.
     """
     object_types_html = "".join(
-        f"<li>{t}: <strong>{count}</strong> objetos</li>"
-        for t, count in object_types.items()
+        "<li>"
+        + escape(str(type_name), quote=True)
+        + ": <strong>"
+        + escape(str(count), quote=True)
+        + "</strong> objetos</li>"
+        for type_name, count in object_types.items()
     )
 
     html_content = f"""
@@ -218,7 +224,7 @@ def generate_html_report(
         <div class="container">
             <div class="header">
                 <h1>🛡️ ORÁCULO X-37</h1>
-                <p>Inteligência Artificial Soberana para o Brasil</p>
+                <p>Assistente de análise exploratória de dados BIM</p>
                 <div>
                     <span class="badge soberania">🇧🇷 SOBERANIA NACIONAL</span>
                     <span class="badge">🌟 IA AURORA</span>
@@ -229,13 +235,13 @@ def generate_html_report(
             <div class="content">
                 <div class="section">
                     <h2>📊 Sumário de Dados Processados</h2>
-                    <div class="data-summary">{data_summary}</div>
+                    <div class="data-summary">{escape(str(data_summary), quote=True)}</div>
                 </div>
 
                 <div class="section">
                     <h2>🔍 Análise Inteligente Aurora</h2>
                     <div class="analysis-result">
-                        {analysis_result}
+                        {escape(str(analysis_result or ""), quote=True)}
                     </div>
                 </div>
 
@@ -250,15 +256,15 @@ def generate_html_report(
                     <h2>🇧🇷 Pilares de Soberania</h2>
                     <p>
                         <span class="sovereignty-marker">✓ Privacidade Nacional:</span>
-                        Todos os dados são processados em território brasileiro.
+                        O resumo do modelo é enviado à API OpenAI quando a integração é usada.
                     </p>
                     <p style="margin-top: 12px;">
                         <span class="sovereignty-marker">✓ Independência Tecnológica:</span>
-                        Utilização de modelos de IA soberanos e infraestrutura nacional.
+                        O serviço depende do provedor externo e da infraestrutura configurada.
                     </p>
                     <p style="margin-top: 12px;">
                         <span class="sovereignty-marker">✓ Segurança Cibernética:</span>
-                        Criptografia avançada e protocolos de acesso restrito.
+                        Proteja credenciais e dados conforme as políticas do Speckle e do provedor.
                     </p>
                 </div>
             </div>
@@ -373,10 +379,19 @@ def automate_function(
         automate_context.store_file_result("relatorio_aurora.html")
         automate_context.store_file_result("relatorio_aurora.md")
 
-    except Exception as e:
-        error_msg = f"Falha na integração com Aurora AI: {str(e)}"
-        automate_context.mark_run_failed(error_msg)
-        raise
+    except Exception as error:
+        # O status específico já é registrado no Speckle. Não relance a exceção:
+        # o wrapper externo substituiria essa mensagem por um erro genérico.
+        error_msg = (
+            "Falha na integração com Aurora AI "
+            f"({type(error).__name__}); consulte os logs da automação."
+        )
+        try:
+            automate_context.mark_run_failed(error_msg)
+        except Exception:
+            # Preserve o erro original sem mascará-lo com uma segunda exceção.
+            pass
+        return
 
 
 if __name__ == "__main__":
