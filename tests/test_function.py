@@ -177,3 +177,17 @@ def test_function_inputs_accept_optional_key() -> None:
     )
     assert from_schema.openai_api_key.get_secret_value() == "sk-test-key"
     assert from_schema.analysis_prompt == "summary only"
+
+
+def test_html_report_uses_observed_capability_labels_only() -> None:
+    """The report must not advertise predictive or certified capabilities."""
+    report = generate_html_report(
+        "Comentário não solicitado.",
+        "Objetos percorridos: 2",
+        {"Objects.BuiltElements.Beam": 1},
+        {"Objects traversed": 2},
+    )
+    assert "VERIFICAÇÃO HEURÍSTICA" in report
+    assert "CONTAGENS BIM" in report
+    assert "ANÁLISE PREDITIVA" not in report
+    assert "protótipo experimental" not in report.lower()
